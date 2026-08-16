@@ -29,6 +29,20 @@ export default function TodoList(){
     })))
     }
 
+    let upperCaseOne = (id)=>{
+        setTodos((prevTodos)=>(prevTodos.map((todo)=>{
+            if(todo.id == id){
+                return {
+                ...todo,
+                task: todo.task.toUpperCase()
+            }
+            }else{
+                return todo;
+            }
+
+    })))
+    }
+
     return (
         <div>
             <input placeholder="Add a Task" value={newTodo} onChange={updateTodoValue}></input>
@@ -42,6 +56,7 @@ export default function TodoList(){
                         <span>{todo.task}</span>
                         &nbsp;
                         <button onClick={()=>deleteTodo(todo.id)}>Delete</button>
+                        <button onClick={()=>upperCaseOne(todo.id)}>UpperCase One</button>
                     </li>
                 ))}
             </ul>
